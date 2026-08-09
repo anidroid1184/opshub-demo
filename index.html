@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpsHub — Acceso (demo)</title>
+    <meta
+      name="description"
+      content="Demo estática de OpsHub: consola operativa multi-rol para dropshipping. Portafolio, no producción."
+    />
+    <base href="./" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="./assets/login.css" />
+  </head>
+  <body class="opshub-login dark-mode">
+    <div class="opshub-login__atmosphere" aria-hidden="true"></div>
+
+    <main class="container">
+      <section class="login-box">
+        <div class="brand-mark">
+          <span class="brand-mark__glyph" aria-hidden="true">◇</span>
+          <div>
+            <p class="brand-mark__name">OpsHub</p>
+            <p class="brand-mark__tag">Dropshipping ops por roles</p>
+          </div>
+        </div>
+
+        <h1 class="login-title">Entrar a la operación</h1>
+        <p class="login-subtitle">
+          Demo de portafolio: elige un rol mock y abre el dashboard. Sin backend ni secretos.
+        </p>
+
+        <p class="demo-banner" role="note">
+          Tomado/adaptado de trabajo cliente · AI-assisted · no es prod del cliente
+        </p>
+
+        <form id="loginForm" method="POST" action="#" onsubmit="return false;">
+          <div class="form-group">
+            <label for="role">Rol demo</label>
+            <select id="role" name="role" class="form-control" required>
+              <option value="ceo">CEO — visión global</option>
+              <option value="supervisor">Supervisor — equipo e incidencias</option>
+              <option value="confirmacion">Gestor confirmación</option>
+              <option value="incidencias">Gestor incidencias</option>
+              <option value="dropshipper">Dropshipper — tienda y pedidos</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="username">Usuario (mock)</label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              class="form-control"
+              value="demo"
+              autocomplete="username"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Contraseña (mock)</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="form-control"
+              value="demo"
+              autocomplete="current-password"
+            />
+          </div>
+
+          <div class="form-group">
+            <button type="submit" class="btn btn-primary btn-full">Continuar al dashboard</button>
+          </div>
+        </form>
+
+        <div class="register-link">
+          <p>Roles del producto completo: CEO · Supervisor · Gestores · Dropshipper</p>
+        </div>
+      </section>
+    </main>
+
+    <style>
+      .demo-banner {
+        font-size: 0.75rem;
+        color: var(--oh-muted);
+        border: 1px solid var(--oh-line);
+        border-radius: var(--radius-md);
+        padding: 0.65rem 0.85rem;
+        margin-bottom: 1.25rem;
+        line-height: 1.4;
+      }
+      select.form-control {
+        appearance: auto;
+        cursor: pointer;
+      }
+    </style>
+    <script>
+      document.getElementById("loginForm").addEventListener("submit", function () {
+        var role = document.getElementById("role").value;
+        var user = document.getElementById("username").value || "demo";
+        sessionStorage.setItem("opshub_demo_role", role);
+        sessionStorage.setItem("opshub_demo_user", user);
+        window.location.href = "./dashboard.html";
+      });
+    </script>
+  </body>
+</html>

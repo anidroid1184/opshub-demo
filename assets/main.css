@@ -1,0 +1,967 @@
+/* === OpsHub — main.css (consola operativa) === */
+
+:root {
+  --color-primario: #3dffa8;
+  --color-acento: #2bd4a0;
+  --color-secundario: #0b1220;
+  --color-blanco: #ffffff;
+  --color-negro-2: #141c2b;
+  --color-hueso: #eef2f8;
+  --color-naranja: #f0b429;
+  --color-exito: #2bd4a0;
+  --color-peligro: #ff5c6c;
+  --color-info: #4db7ff;
+
+  --font-main-titles: "Sora", "Segoe UI", sans-serif;
+  --font-main-body: "IBM Plex Sans", "Segoe UI", sans-serif;
+
+  --color-fondo: #eef2f8;
+  --color-superficie: #ffffff;
+  --color-texto-principal: #121826;
+  --color-texto-secundario: #5b667a;
+  --color-borde: rgba(18, 24, 38, 0.12);
+  --sombra-card: 0 10px 28px rgba(18, 24, 38, 0.08);
+
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --transition-main: all 0.22s ease;
+}
+
+body.dark-mode {
+  --color-fondo: #0b1220;
+  --color-superficie: #141c2b;
+  --color-texto-principal: #e8eef7;
+  --color-texto-secundario: #93a0b5;
+  --color-borde: rgba(232, 238, 247, 0.12);
+  --sombra-card: 0 14px 36px rgba(0, 0, 0, 0.35);
+}
+
+/* --- 2. Reseteo y Base --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main-body);
+  background-color: var(--color-fondo);
+  color: var(--color-texto-principal);
+  display: flex;
+  min-height: 100vh;
+  transition:
+    background-color var(--transition-main),
+    color var(--transition-main);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-bottom: 1rem;
+  color: var(--color-texto-principal);
+  font-family: var(--font-main-titles);
+}
+
+p {
+  color: var(--color-texto-secundario);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  font-family: var(--font-main-body);
+}
+
+a {
+  color: var(--color-acento);
+  text-decoration: none;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--color-borde);
+  margin: 0.5rem 0;
+}
+
+/* --- 3. Barra Lateral (Sidebar) --- */
+.sidebar {
+  width: 260px;
+  background-color: var(--color-superficie);
+  border-right: 1px solid var(--color-borde);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  z-index: 100;
+  transition:
+    width 0.3s ease,
+    left 0.3s ease,
+    background-color var(--transition-main),
+    border-color var(--transition-main);
+}
+
+.sidebar-header {
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  border-bottom: 1px solid var(--color-borde);
+  transition: border-color var(--transition-main);
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-grow: 1;
+  padding-left: 0.5rem;
+  overflow: hidden;
+  height: 100%;
+}
+
+.logo-container .logo {
+  height: auto;
+  max-width: 180px;
+  max-height: 50px;
+  object-fit: contain;
+  display: block;
+  margin: 0;
+}
+
+.logo-dark {
+  display: none;
+}
+
+.logo-light {
+  display: block;
+}
+
+body.dark-mode .logo-dark {
+  display: block;
+}
+
+body.dark-mode .logo-light {
+  display: none;
+}
+
+.sidebar-toggle {
+  background: none;
+  border: none;
+  color: var(--color-texto-secundario);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.sidebar-nav {
+  list-style: none;
+  padding: 1rem;
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-md);
+  color: var(--color-texto-secundario);
+  font-family: var(--font-main-body);
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: var(--transition-main);
+  cursor: pointer;
+}
+
+.sidebar-nav a i {
+  font-size: 1.2rem;
+  width: 20px;
+  text-align: center;
+  color: var(--color-primario);
+  transition: color 0.3s ease;
+}
+
+.sidebar-nav a:hover {
+  background-color: var(--color-fondo);
+  color: var(--color-texto-principal);
+}
+
+.sidebar-nav a.active {
+  background-color: var(--color-primario);
+  color: var(--color-secundario);
+  font-weight: 600;
+}
+
+.sidebar-nav a.active i {
+  color: var(--color-secundario);
+}
+
+/* --- 4. Contenedor Principal (Derecha) --- */
+.main-wrapper {
+  /* <--- CORRECCIÓN: Tu base.html usa 'main-wrapper', no 'main-content' */
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  margin-left: 260px;
+  transition: margin-left 0.3s ease;
+}
+
+/* --- 5. Cabecera (Header) --- */
+.app-header {
+  /* <--- CORRECCIÓN: Tu base.html usa 'app-header', no 'header' */
+  height: 70px;
+  background-color: var(--color-superficie);
+  border-bottom: 1px solid var(--color-borde);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 99;
+  transition:
+    background-color var(--transition-main),
+    border-color var(--transition-main);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.header-center {
+  flex-grow: 1;
+  padding: 0 2rem;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+#sidebar-toggle-btn {
+  /* <--- CORRECCIÓN: ID de tu base.html */
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--color-texto-secundario);
+  cursor: pointer;
+}
+
+/* Para el botón de menú en móvil que SÍ tenías en tu 'developer-dashboard.html' */
+.mobile-menu-toggle {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--color-texto-secundario);
+  cursor: pointer;
+  display: none;
+}
+
+.page-title {
+  font-size: 1.5rem;
+  font-family: var(--font-main-titles);
+  margin: 0;
+}
+
+/* Para el theme toggle que SÍ tenías */
+.theme-toggle-btn {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  color: var(--color-texto-secundario);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.theme-toggle-btn:hover {
+  color: var(--color-primario);
+}
+
+/* Estilos para el .header-nav-item de tu base.html */
+.header-nav-item {
+  position: relative;
+  padding: 0.5rem;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: var(--color-texto-secundario);
+}
+
+.header-nav-item i:hover {
+  color: var(--color-primario);
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radius-md);
+  padding: 0.5rem 0.8rem;
+}
+
+.search-bar input {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-texto-principal);
+  margin-left: 0.5rem;
+  width: 100%;
+}
+
+.search-bar i {
+  color: var(--color-texto-secundario);
+}
+
+/* Menú de Usuario */
+.user-menu {
+  position: relative;
+}
+
+.user-menu-btn {
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  color: var(--color-texto-principal);
+  font-size: 1rem;
+  font-family: var(--font-main-body);
+}
+
+.user-menu-btn i {
+  color: var(--color-texto-secundario);
+}
+
+.user-menu-btn .fa-chevron-down {
+  font-size: 0.8rem;
+}
+
+.user-menu-dropdown {
+  position: absolute;
+  top: 130%;
+  right: 0;
+  width: 220px;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: var(--transition-main);
+  z-index: 101;
+}
+
+.user-menu-dropdown.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.user-menu-dropdown .dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  color: var(--color-texto-secundario);
+  text-decoration: none;
+  font-family: var(--font-main-body);
+}
+
+.user-menu-dropdown .dropdown-item i {
+  width: 15px;
+  text-align: center;
+}
+
+.user-menu-dropdown .dropdown-item:hover {
+  color: var(--color-texto-principal);
+  background-color: var(--color-fondo);
+}
+
+/* Selector de Rol de Desarrollador */
+.dev-selector {
+  padding: 0.8rem 1rem;
+  cursor: default;
+}
+
+.dev-selector label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-texto-secundario);
+  margin-bottom: 0.6rem;
+}
+
+.dev-selector label i {
+  color: var(--color-acento);
+  width: 15px;
+  text-align: center;
+}
+
+.dev-selector select {
+  width: 100%;
+  border: 1px solid var(--color-borde);
+  background-color: var(--color-fondo);
+  color: var(--color-texto-principal);
+  border-radius: var(--radius-md);
+  padding: 0.4rem 0.5rem;
+  font-family: var(--font-main-body);
+  font-size: 0.9rem;
+}
+
+.dev-selector select:focus {
+  outline: none;
+  border-color: var(--color-primario);
+}
+
+/* --- 6. Contenido de Página y Componentes Globales --- */
+.main-content .page-content {
+  /* <--- CORRECCIÓN: Tu base.html usa '.main-content' > '.page-content' */
+  flex-grow: 1;
+  padding: 2rem;
+  background-color: var(--color-fondo);
+}
+
+.page-content .page {
+  display: none;
+}
+
+.page-content .page.active {
+  display: block;
+}
+
+/* Loader */
+#page-loader {
+  position: fixed;
+  inset: 0;
+  background: var(--color-superficie);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.5s ease;
+}
+
+.loader-spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid var(--color-fondo);
+  border-top-color: var(--color-primario);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Botón Volver Arriba */
+#back-to-top-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 45px;
+  height: 45px;
+  background-color: var(--color-primario);
+  color: var(--color-secundario);
+  border: none;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition-main);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+#back-to-top-btn.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+#back-to-top-btn:hover {
+  transform: scale(1.1);
+}
+
+/* Banner de Cookies */
+#cookie-banner {
+  position: fixed;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  background-color: var(--color-superficie);
+  color: var(--color-texto-principal);
+  border: 1px solid var(--color-borde);
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 90%;
+  margin: 0 auto;
+}
+
+#cookie-banner p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.cookie-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn-cookie {
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  border: none;
+  font-weight: 600;
+}
+
+.btn-cookie-accept {
+  background-color: var(--color-primario);
+  color: var(--color-secundario);
+}
+
+.btn-cookie-decline {
+  background-color: var(--color-fondo);
+  color: var(--color-texto-secundario);
+}
+
+/* Widget de Chat */
+.chat-widget {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  width: 50px;
+  height: 50px;
+  background-color: #25d366;
+  /* Color WhatsApp */
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  z-index: 50;
+  text-decoration: none;
+}
+
+/* --- 7. Componentes (Card, Stats, Tabla) --- */
+.stats-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background-color: var(--color-superficie);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-borde);
+  box-shadow: var(--sombra-card);
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition:
+    background-color var(--transition-main),
+    border-color var(--transition-main);
+}
+
+.stat-icon {
+  font-size: 1.5rem;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+}
+
+.stat-icon.bg-primary {
+  background-color: #fdeec4;
+  color: #b78a0b;
+}
+
+.stat-icon.bg-success {
+  background-color: #dcfce7;
+  color: #16a34a;
+}
+
+.stat-icon.bg-info {
+  background-color: #e0f2fe;
+  color: var(--color-info);
+}
+
+.stat-icon.bg-warning {
+  background-color: #fffbeb;
+  color: var(--color-naranja);
+}
+
+/* Naranja */
+
+.stat-content h3 {
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+  color: var(--color-texto-secundario);
+  font-weight: 500;
+  font-family: var(--font-main-body);
+}
+
+.stat-content p.stat-number {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0;
+  color: var(--color-texto-principal);
+  font-family: var(--font-main-titles);
+}
+
+.section {
+  margin-bottom: 2rem;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.section-header h3 {
+  margin: 0;
+  font-family: var(--font-main-titles);
+}
+
+.card {
+  background-color: var(--color-superficie);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-borde);
+  box-shadow: var(--sombra-card);
+  overflow: hidden;
+  transition:
+    background-color var(--transition-main),
+    border-color var(--transition-main);
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.data-table th,
+.data-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--color-borde);
+  transition: border-color var(--transition-main);
+}
+
+.data-table th {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  color: var(--color-texto-secundario);
+  background-color: var(--color-fondo);
+  font-family: var(--font-main-body);
+  transition:
+    background-color var(--transition-main),
+    color var(--transition-main);
+}
+
+.data-table tbody tr:hover {
+  background-color: var(--color-fondo);
+}
+
+.loading-text {
+  text-align: center;
+  padding: 2rem;
+  color: var(--color-texto-secundario);
+}
+
+.badge {
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-md);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: var(--font-main-body);
+}
+
+.badge-success {
+  background-color: #dcfce7;
+  color: #16a34a;
+}
+
+.badge-warning {
+  background-color: #fffbeb;
+  color: var(--color-naranja);
+}
+
+/* Naranja */
+.badge-info {
+  background-color: #e0f2fe;
+  color: #0284c7;
+}
+
+.btn {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-main);
+  font-size: 0.9rem;
+  font-family: var(--font-main-body);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-primary {
+  background-color: var(--color-primario);
+  color: var(--color-secundario);
+}
+
+.btn-primary:hover {
+  background-color: #e6b40a;
+}
+
+.btn-sm {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8rem;
+}
+
+/* --- 8. Responsivo y Colapso --- */
+body.sidebar-collapsed .sidebar {
+  width: 80px;
+}
+
+body.sidebar-collapsed .main-wrapper {
+  /* <--- CORRECCIÓN */
+  margin-left: 80px;
+}
+
+body.sidebar-collapsed .sidebar-header {
+  justify-content: center;
+  padding: 1rem;
+}
+
+body.sidebar-collapsed .logo-container {
+  display: none;
+}
+
+body.sidebar-collapsed .sidebar-toggle {
+  display: block;
+}
+
+body.sidebar-collapsed .sidebar-nav span {
+  display: none;
+}
+
+body.sidebar-collapsed .sidebar-nav a {
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    left: -260px;
+    z-index: 1000;
+  }
+
+  .sidebar.active {
+    left: 0;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .main-wrapper {
+    /* <--- CORRECCIÓN */
+    margin-left: 0;
+  }
+
+  .mobile-menu-toggle {
+    display: block;
+  }
+
+  .sidebar-toggle {
+    display: none;
+  }
+
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    display: none;
+  }
+
+  .sidebar-overlay.active {
+    display: block;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* === OpsHub wordmark + profile === */
+.opshub-wordmark {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.opshub-wordmark__glyph {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.55rem;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  color: #062016;
+  background: linear-gradient(135deg, var(--color-primario), #7cf0ff);
+  flex-shrink: 0;
+}
+
+.opshub-wordmark__text {
+  font-family: var(--font-main-titles);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-size: 1.15rem;
+  color: var(--color-texto-principal);
+}
+
+.sidebar {
+  background: radial-gradient(ellipse 80% 40% at 0% 0%, rgba(61, 255, 168, 0.08), transparent 55%),
+    var(--color-superficie);
+  border-right: 1px solid var(--color-borde);
+}
+
+.app-header {
+  border-bottom: 1px solid var(--color-borde);
+  backdrop-filter: blur(8px);
+}
+
+.page-title {
+  font-family: var(--font-main-titles);
+  letter-spacing: -0.02em;
+}
+
+.opshub-profile {
+  max-width: 920px;
+  animation: oh-fade-up 360ms ease both;
+}
+
+@keyframes oh-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.opshub-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  color: var(--color-acento);
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.opshub-lede {
+  color: var(--color-texto-secundario);
+  max-width: 42rem;
+}
+
+.opshub-profile__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.opshub-panel {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.35rem;
+  box-shadow: var(--sombra-card);
+}
+
+.opshub-panel h3 {
+  font-family: var(--font-main-titles);
+  font-size: 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.opshub-dl > div {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 0.5rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.opshub-dl dt {
+  color: var(--color-texto-secundario);
+  font-size: 0.85rem;
+}
+
+.opshub-dl dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.opshub-pill {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(61, 255, 168, 0.16);
+  color: var(--color-acento);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.opshub-status-list {
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.opshub-note {
+  font-size: 0.85rem;
+  color: var(--color-texto-secundario);
+  margin: 0;
+}

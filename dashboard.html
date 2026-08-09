@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpsHub — Dashboard (demo)</title>
+    <base href="./" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="./assets/main.css" />
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #0b1220;
+        color: #e8eef7;
+        font-family: "IBM Plex Sans", sans-serif;
+      }
+      .demo-shell {
+        display: grid;
+        grid-template-columns: 240px 1fr;
+        min-height: 100vh;
+      }
+      .demo-sidebar {
+        background: #141c2b;
+        border-right: 1px solid rgba(232, 238, 247, 0.1);
+        padding: 1.25rem 1rem;
+      }
+      .wordmark {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: Sora, sans-serif;
+        font-weight: 700;
+        font-size: 1.15rem;
+        margin-bottom: 1.5rem;
+      }
+      .wordmark span:first-child {
+        color: #3dffa8;
+      }
+      .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding: 0.65rem 0.75rem;
+        color: #93a0b5;
+        text-decoration: none;
+        border-radius: 8px;
+        margin-bottom: 0.25rem;
+        font-size: 0.92rem;
+      }
+      .nav-link.active,
+      .nav-link:hover {
+        background: rgba(61, 255, 168, 0.1);
+        color: #e8eef7;
+      }
+      .demo-main {
+        padding: 1.5rem 2rem 3rem;
+      }
+      .demo-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .demo-header h1 {
+        font-family: Sora, sans-serif;
+        font-size: 1.5rem;
+        margin: 0;
+      }
+      .role-pill {
+        background: rgba(61, 255, 168, 0.15);
+        color: #3dffa8;
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+      .stat-card {
+        background: #141c2b;
+        border: 1px solid rgba(232, 238, 247, 0.1);
+        border-radius: 12px;
+        padding: 1.1rem 1.2rem;
+        display: flex;
+        gap: 0.85rem;
+        align-items: center;
+      }
+      .stat-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: rgba(61, 255, 168, 0.15);
+        color: #3dffa8;
+      }
+      .stat-content h3 {
+        margin: 0;
+        font-size: 0.78rem;
+        color: #93a0b5;
+        font-weight: 500;
+      }
+      .stat-number {
+        margin: 0.2rem 0 0;
+        font-family: Sora, sans-serif;
+        font-size: 1.45rem;
+        font-weight: 700;
+      }
+      .panel {
+        background: #141c2b;
+        border: 1px solid rgba(232, 238, 247, 0.1);
+        border-radius: 14px;
+        padding: 1.25rem 1.4rem;
+      }
+      .panel h2 {
+        font-family: Sora, sans-serif;
+        font-size: 1.05rem;
+        margin: 0 0 0.75rem;
+      }
+      .panel p {
+        color: #93a0b5;
+        line-height: 1.55;
+        margin: 0 0 0.75rem;
+      }
+      .notice {
+        font-size: 0.8rem;
+        border: 1px dashed rgba(61, 255, 168, 0.35);
+        border-radius: 10px;
+        padding: 0.75rem 1rem;
+        color: #93a0b5;
+        margin-bottom: 1.25rem;
+      }
+      .btn-ghost {
+        color: #e8eef7;
+        text-decoration: none;
+        border: 1px solid rgba(232, 238, 247, 0.2);
+        padding: 0.45rem 0.85rem;
+        border-radius: 8px;
+        font-size: 0.85rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 0.65rem 0.4rem;
+        border-bottom: 1px solid rgba(232, 238, 247, 0.08);
+      }
+      th {
+        color: #93a0b5;
+        font-weight: 500;
+      }
+      @media (max-width: 800px) {
+        .demo-shell {
+          grid-template-columns: 1fr;
+        }
+        .demo-sidebar {
+          border-right: none;
+          border-bottom: 1px solid rgba(232, 238, 247, 0.1);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-shell">
+      <aside class="demo-sidebar">
+        <div class="wordmark">
+          <span aria-hidden="true">◇</span>
+          <span>OpsHub</span>
+        </div>
+        <nav aria-label="Navegación demo">
+          <a class="nav-link active" href="./dashboard.html"
+            ><i class="fas fa-chart-line"></i> Dashboard</a
+          >
+          <a class="nav-link" href="#ordenes"><i class="fas fa-shopping-cart"></i> Órdenes</a>
+          <a class="nav-link" href="#roles"><i class="fas fa-users"></i> Roles</a>
+          <a class="nav-link" href="./index.html"><i class="fas fa-sign-out-alt"></i> Salir</a>
+        </nav>
+      </aside>
+
+      <div class="demo-main">
+        <header class="demo-header">
+          <div>
+            <h1>Dashboard operativo</h1>
+            <p style="margin: 0.35rem 0 0; color: #93a0b5; font-size: 0.9rem">
+              Vista mock · datos de fixture · sin API
+            </p>
+          </div>
+          <div style="display: flex; gap: 0.75rem; align-items: center">
+            <span class="role-pill" id="rolePill">CEO</span>
+            <a class="btn-ghost" href="./index.html">Cambiar rol</a>
+          </div>
+        </header>
+
+        <p class="notice">
+          Demo estática de portafolio (tomado/adaptado de trabajo cliente; AI-assisted). El producto
+          completo usa FastAPI + JWT + Redis + Postgres/Docker con dashboards por rol. Aquí solo se
+          muestra la UI.
+        </p>
+
+        <div class="stats-grid" id="stats"></div>
+
+        <div class="panel" id="ordenes" style="margin-bottom: 1.25rem">
+          <h2>Cola reciente (fixture)</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Pedido</th>
+                <th>Estado</th>
+                <th>Rol dueño</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#OP-18421</td>
+                <td>Pendiente confirmación</td>
+                <td>Gestor confirmación</td>
+              </tr>
+              <tr>
+                <td>#OP-18418</td>
+                <td>Incidencia logística</td>
+                <td>Gestor incidencias</td>
+              </tr>
+              <tr>
+                <td>#OP-18405</td>
+                <td>Entregado</td>
+                <td>Dropshipper</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel" id="roles">
+          <h2>Multi-rol</h2>
+          <p>
+            En el backend completo, JWT lleva claim <code>role</code> y cada rol ve menús y
+            endpoints distintos (CEO, supervisor, gestores, dropshipper). Esta demo solo simula el
+            cambio de rol en <code>sessionStorage</code>.
+          </p>
+          <p id="roleBlurb"></p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      var ROLE_COPY = {
+        ceo: {
+          label: "CEO",
+          blurb: "Visión global: usuarios, órdenes, finanzas y settings.",
+          stats: [
+            ["Usuarios", "156"],
+            ["Órdenes", "1.247"],
+            ["Llamadas", "3.892"],
+            ["Pendientes", "38"],
+          ],
+        },
+        supervisor: {
+          label: "Supervisor",
+          blurb: "Performance de gestores/dropshippers y asignación de incidencias.",
+          stats: [
+            ["Gestores", "12"],
+            ["Cola abiertas", "47"],
+            ["SLA riesgo", "6"],
+            ["Asignadas hoy", "19"],
+          ],
+        },
+        confirmacion: {
+          label: "Gestor confirmación",
+          blurb: "Cola de pedidos a confirmar / rechazar / marcar novedad.",
+          stats: [
+            ["En cola", "28"],
+            ["Confirmados", "61"],
+            ["Rechazados", "9"],
+            ["Novedades", "4"],
+          ],
+        },
+        incidencias: {
+          label: "Gestor incidencias",
+          blurb: "Resolver, reintentar y cerrar pedidos con tracking.",
+          stats: [
+            ["Abiertas", "17"],
+            ["Reintentos", "5"],
+            ["Cerradas", "22"],
+            ["Tracking", "8"],
+          ],
+        },
+        dropshipper: {
+          label: "Dropshipper",
+          blurb: "Tienda, pedidos propios, pagos y marketing.",
+          stats: [
+            ["Pedidos", "84"],
+            ["En tránsito", "11"],
+            ["Pagos", "$2.4k"],
+            ["Productos", "36"],
+          ],
+        },
+      };
+
+      var role = sessionStorage.getItem("opshub_demo_role") || "ceo";
+      var data = ROLE_COPY[role] || ROLE_COPY.ceo;
+      document.getElementById("rolePill").textContent = data.label;
+      document.getElementById("roleBlurb").textContent = data.blurb;
+      document.getElementById("stats").innerHTML = data.stats
+        .map(function (s) {
+          return (
+            '<div class="stat-card"><div class="stat-icon"><i class="fas fa-chart-bar"></i></div>' +
+            '<div class="stat-content"><h3>' +
+            s[0] +
+            '</h3><p class="stat-number">' +
+            s[1] +
+            "</p></div></div>"
+          );
+        })
+        .join("");
+    </script>
+  </body>
+</html>
