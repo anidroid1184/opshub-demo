@@ -1,60 +1,60 @@
 # OpsHub Demo (GitHub Pages)
 
-Demo **estática** de portafolio de **OpsHub**: consola operativa multi-rol para dropshipping.
+**Static** portfolio demo of **OpsHub**: a multi-role operations console for dropshipping.
 
-> **Aviso de origen.** Tomado/adaptado de trabajo desarrollado para cliente (u origen equivalente). Historial reiniciado; secretos y marcas sensibles excluidos. Refactors y esta demo pueden incluir **asistencia de IA**. **No** es el repositorio ni el entorno de producción del cliente.
+> **Notice of origin.** Taken/adapted from work developed for a client (or equivalent origin). History was restarted; secrets and sensitive brands are excluded. Refactors and this demo may include **AI assistance**. It is **not** the client's repository or production environment.
 
 **Pages:** https://anidroid1184.github.io/opshub-demo/
 
-## Contexto / problema
+## Context / problem
 
-El producto completo (monorepo local `coinnecta_web`, rama `portfolio/v2`) es un backend FastAPI con frontend Jinja2, JWT por rol, Redis y Postgres/Docker. GitHub Pages solo sirve estáticos: no puede ejecutar FastAPI ni Redis. Esta demo aísla la **UI de portafolio** (login mock + dashboard por rol) para mostrar el look OpsHub sin secretos ni API.
+The full product (local monorepo `coinnecta_web`, branch `portfolio/v2`) is a FastAPI backend with a Jinja2 frontend, role-based JWT, Redis and Postgres/Docker. GitHub Pages only serves static files: it cannot run FastAPI or Redis. This demo isolates the **portfolio UI** (mock login + dashboard by role) to show the OpsHub look without secrets or an API.
 
-## Decisiones técnicas
+## Technical decisions
 
-| Tema | Decisión | Por qué |
+| Topic | Decision | Why |
 |------|----------|---------|
-| Stack demo | HTML/CSS/JS estático + CSS del producto | Deployable en Pages; cero runtime |
-| Auth | Mock `sessionStorage` (rol seleccionado) | Pages no puede emitir JWT real |
-| Roles | CEO, supervisor, gestores, dropshipper (narrativa + stats fixture) | El producto real filtra menús/API por claim `role` en JWT |
-| DB | Ninguna en Pages | Catálogo/órdenes viven en Postgres/SQLite del monorepo |
-| Cache | N/A en Pages | Redis en stack Docker del origen (sesiones/colas) |
-| Pages vs API | Solo UI mock | FastAPI no corre en Pages |
-| Rebrand | **OpsHub** (no marca cliente) | Portafolio público seguro |
-| Docker | No en este repo | Compose queda en el monorepo origen |
+| Demo stack | Static HTML/CSS/JS + the product's CSS | Deployable on Pages; zero runtime |
+| Auth | Mock `sessionStorage` (selected role) | Pages cannot issue a real JWT |
+| Roles | CEO, supervisor, managers, dropshipper (narrative + fixture stats) | The real product filters menus/API by the `role` claim in the JWT |
+| DB | None on Pages | Catalog/orders live in the monorepo's Postgres/SQLite |
+| Cache | N/A on Pages | Redis in the original Docker stack (sessions/queues) |
+| Pages vs API | Mock UI only | FastAPI does not run on Pages |
+| Rebrand | **OpsHub** (not the client's brand) | Safe public portfolio |
+| Docker | Not in this repo | Compose stays in the original monorepo |
 
-## Alternativas descartadas
+## Discarded alternatives
 
-- **SPA Vite/React solo para Pages:** overkill; el front origen ya es MPA HTML/Jinja.
-- **Proxy a API pública:** expondría superficie sin valor de demo y requeriría secretos.
-- **GitHub Actions construyendo Docker:** Pages no sirve contenedores; solo artefactos estáticos.
+- **Vite/React SPA just for Pages:** overkill; the original front end is already an HTML/Jinja MPA.
+- **Proxy to a public API:** it would expose surface with no value for the demo and would require secrets.
+- **GitHub Actions building Docker:** Pages does not serve containers, only static artifacts.
 
-## Cómo ver la demo
+## How to see the demo
 
-1. Abre https://anidroid1184.github.io/opshub-demo/
-2. Elige un rol mock → Continuar → dashboard con fixtures.
+1. Open https://anidroid1184.github.io/opshub-demo/
+2. Choose a mock role → Continue → dashboard with fixtures.
 
-Localmente: sirve la carpeta del repo (`python -m http.server 8080` o Live Server) y abre `/`.
+Locally: serve the repo folder (`python -m http.server 8080` or Live Server) and open `/`.
 
-## Cómo correr el backend completo
+## How to run the full backend
 
-En el workspace de portafolio (no este repo):
+In the portfolio workspace (not this repo):
 
 ```bash
-cd /home/sebastian/projects/portfolio/coinnecta_web   # producto OpsHub
+cd /home/sebastian/projects/portfolio/coinnecta_web   # OpsHub product
 mise trust && mise install
-cp .env.example .env   # opcional
+cp .env.example .env   # optional
 mise run up            # API :18000, Redis, Postgres
 mise run ready
 ```
 
-Auth real: JWT (`python-jose` / bcrypt), claims `sub` + `role`. Ver README del monorepo.
+Real auth: JWT (`python-jose` / bcrypt), claims `sub` + `role`. See the monorepo's README.
 
-## Limitaciones honestas de la demo estática
+## Honest limitations of the static demo
 
-- No hay login real, persistencia ni llamadas API.
-- Los números del dashboard son fixtures.
-- No se muestran todos los pantallazos por rol del monorepo; solo una vista representativa.
-- Sin Redis, Celery, connectors ni Alembic.
+- There is no real login, persistence or API calls.
+- The dashboard numbers are fixtures.
+- It does not show every screen by role from the monorepo, only a representative view.
+- No Redis, Celery, connectors or Alembic.
 
 <!-- Generated: 2026-08-09 -->
